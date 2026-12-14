@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<!--
+Jinja2 模板演示页。
+FastAPI 在返回页面之前，会把 {{ ... }} 中的变量替换成 context 里的值；
+{% if %} 和 {% for %} 是服务端模板语句，不是浏览器端 JavaScript。
+-->
+<html lang="en">
+<head>
+    <!-- UTF-8 保证中文内容能够正确显示。 -->
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+    <!-- 下面四项均由 FastAPI 的 TemplateResponse 注入。 -->
+    <P>username:{{name}}</P>
+    <P>password:{{password}}</P>
+    <p>age:{{age}}</p>
+    <p>books:{{books}}</p>
+
+<!--服务端条件判断：age 是 int 时可直接按数值比较。-->
+{% if age >= 18 %}
+    <!--条件成立显示的内容-->
+    <p>条件成立</p>
+
+
+{% else %}
+    <!--条件不成立显示的内容-->
+    <p>条件不成立</p>
+<!--结束判断-->
+{% endif %}
+
+<!--服务端循环：books 是模板上下文中的 Python 列表。-->
+<ul>
+    <!-- 每次迭代创建一个 li，并把当前元素放入 {{book}}。 -->
+    {% for book in books %}
+    <li>{{book}}</li>
+    {% endfor %}
+</ul>
+
+
+
+
+</body>
+</html>
